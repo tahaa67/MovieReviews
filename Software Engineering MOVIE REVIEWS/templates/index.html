@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Latest Reviews</h2>
+
+<div class="carousel-wrapper">
+
+    <button class="scroll-btn left" onclick="scrollCarousel(-1)">❮</button>
+
+    <div class="carousel" id="movieCarousel">
+        {% for r in reviews %}
+<div class="review-card">
+
+    <img src="{{ r.poster }}" class="poster">
+
+    <h3>{{ r.movie }}</h3>
+    <p>By {{ r.username }} • {{ r.review_date }}</p>
+
+    <a href="/like/{{ r.id }}" class="like-btn">
+        ❤️ {{ r.likes }}
+        </a>
+    
+        <form action="/comment/{{ r.id }}" method="POST">
+            <input name="comment" placeholder="Add comment..." required>
+            <button>Post</button>
+        </form>
+
+
+    <div class="rating">
+        {% for i in range(r.rating|int) %}
+        ⭐
+        {% endfor %}
+    </div>
+
+    <p>{{ r.review }}</p>
+</div>
+{% endfor %}
+    </div>
+
+    <button class="scroll-btn right" onclick="scrollCarousel(1)">❯</button>
+
+</div>
+
+{% endblock %}

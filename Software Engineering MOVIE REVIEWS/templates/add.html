@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Add Review</h2>
+
+<form method="POST">
+<input name="movie" placeholder="Movie Title" required>
+
+<textarea name="review" placeholder="Your review" required></textarea>
+
+<select name="rating">
+<option value="5">⭐⭐⭐⭐⭐</option>
+<option value="4">⭐⭐⭐⭐</option>
+<option value="3">⭐⭐⭐</option>
+<option value="2">⭐⭐</option>
+<option value="1">⭐</option>
+</select>
+
+<input type="date" name="date" required>
+<input type="submit" value="Submit Review">
+</form>
+
+{% endblock %}

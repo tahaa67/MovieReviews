@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Movie Reviews</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<h1 class="banner">🎬 Movie Reviews</h1>
+
+<nav>
+<a href="/">Home</a>
+{% if session.get('username') %}
+<a href="/add">Add Review</a>
+<a href="/logout">Logout</a>
+{% else %}
+<a href="/login">Login</a>
+<a href="/register">Register</a>
+{% endif %}
+</nav>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<script>
+    function scrollCarousel(direction) {
+        const container = document.getElementById("movieCarousel");
+        container.scrollBy({
+            left: direction * 300,
+            behavior: "smooth"
+        });
+    }
+    </script>
+</body>
+</html>
